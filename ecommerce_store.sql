@@ -151,3 +151,13 @@ GO
 SELECT * FROM Orders;
 SELECT * FROM OrderItems;   -- item 1003 now shows OrderId = 999
 GO
+
+-- 4c. UPDATE test on User -> Orders (no ON UPDATE action = restricted).
+--     User 2 is referenced by order 101, so this is BLOCKED with a FK error.
+UPDATE [User] SET Id = 200 WHERE Id = 2;
+GO
+
+-- 4d. DELETE test on Orders -> OrderItems (no ON DELETE action = restricted).
+--     Order 100 has items 1000 and 1001, so this is BLOCKED with a FK error.
+DELETE FROM Orders WHERE OrderId = 100;
+GO
